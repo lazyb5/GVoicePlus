@@ -43,6 +43,7 @@ contextBridge.exposeInMainWorld('gvSettings', {
     setStartMinimized: send('pref-change-start-minimized', isBool),
     setExitOnClose: send('pref-change-exit-on-close', isBool),
     setHideDialerSidebar: send('pref-change-hide-dialer-sidebar', isBool),
+    setAltVersion: send('pref-change-alt-version', isBool),
     setCollapseSideNav: send('pref-change-collapse-side-nav', isBool),
     setHoverSideNav: send('pref-change-hover-side-nav', isBool),
     setSpellcheck: send('pref-change-spellcheck', isBool),

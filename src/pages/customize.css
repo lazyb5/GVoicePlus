@@ -236,6 +236,8 @@ body.themed input[type=range]::-webkit-slider-thumb {
 
 /*Dark / Light switch, at the right end of the "Theme" label row.*/
 #theme-group { position: relative; }
+/*Panel style switch: sits in the flow under the Theme label row, so it does not overlap the Dark / Light switch.*/
+#panel-switch { position: static; margin: 0 0 0.75rem; }
 .mode-switch {
     position:      absolute;
     right:         0;
@@ -315,4 +317,38 @@ body.themed input[type=range]::-webkit-slider-thumb {
     .theme-swatch:hover, .icon-tile:hover { transform: scale(1.05); }
     .tab-panel { animation: tab-in 0.18s ease-out; }
     @keyframes tab-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+}
+
+
+/*Tabs across the top again, kept in the rounded style: the chosen tab gets a filled pill.*/
+.tab-bar {
+    flex-direction: row;
+    gap:            6px;
+    margin:         0 0 14px;
+    padding-bottom: 8px;
+    border-bottom:  1px solid rgba(128, 128, 128, 0.35);
+    border-right:   none;
+}
+.tab-btn {
+    text-align:    center;
+    border:        none;
+    border-radius: 999px;
+    padding:       6px 14px;
+    margin-bottom: 0;
+}
+.tab-btn.selected {
+    background:          rgba(128, 128, 128, 0.2);
+    border-bottom-color: transparent;
+}
+
+/*The Theme label keeps one line and a fixed height, so a long theme name shown while hovering can't push the Default / Flat switch around.*/
+#theme-group > label {
+    display:       block;
+    height:        1.5rem;
+    line-height:   1.5rem;
+    margin-bottom: 0.25rem;
+    padding-right: 150px;
+    white-space:   nowrap;
+    overflow:      hidden;
+    text-overflow: ellipsis;
 }

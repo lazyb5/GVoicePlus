@@ -201,6 +201,18 @@
         api.setHideDialerSidebar(checked);
     });
 
+    // Panel style: "Default" or "Flat" (the thread list and its header share the page colour); applied at once.
+    const panelButtons = Array.from(document.querySelectorAll('#panel-switch button'));
+    let panelStyle = prefs.altVersion ? 'flat' : 'default';
+    const showPanelStyle = () => panelButtons.forEach((b) => { b.classList.toggle('selected', b.dataset.style === panelStyle); b.setAttribute('aria-pressed', String(b.dataset.style === panelStyle)); });
+    panelButtons.forEach((btn) => btn.addEventListener('click', (e) => {
+        if (e.detail) { btn.blur(); }
+        panelStyle = btn.dataset.style;
+        showPanelStyle();
+        api.setAltVersion(panelStyle === 'flat');
+    }));
+    showPanelStyle();
+
     // Set the "collapse sidebar" checkbox (off by default); it takes effect immediately.
     const collapseSideNav = document.getElementById('collapse-side-nav');
     collapseSideNav.checked = !!prefs.collapseSideNav;

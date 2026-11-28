@@ -10,6 +10,9 @@ const HIDE_DIALER_SIDEBAR_CSS = `html:not(.${SHOW_CLASS}) gv-call-sidebar { disp
 html.${SHOW_CLASS} gv-call-sidebar { animation: gvp-dialer-in .2s ease-out }
 @media (prefers-reduced-motion: reduce) { html.${SHOW_CLASS} gv-call-sidebar { animation: none } }`;
 
+// "Alternative version": the thread list and its header take the page colour (every theme defines --mat-sys-background).
+const ALT_VERSION_CSS = `.messaging-view, .threads-header { background-color: var(--mat-sys-background) !important; }`;
+
 // A little life for the Google Voice page: soft colour fades on hover/selection, a slight grow on the dial pad button.
 // Only colours and transforms are animated (cheap, no layout work), it is plain CSS (nothing runs while you use the app)
 // and it is switched off entirely when the system asks for reduced motion.
@@ -84,6 +87,16 @@ class Injector {
     constructor(app, win) {
         this.win = win;
         this.app = app;
+    }
+
+    showAltVersion(on) {
+        if (!this.win) return;
+        if (on) {
+            this.win.webContents.insertCSS(ALT_VERSION_CSS).then(key => { this.altVersionKey = key; });
+        } else if (this.altVersionKey) {
+            this.win.webContents.removeInsertedCSS(this.altVersionKey);
+            this.altVersionKey = null;
+        }
     }
 
     showHideDialerSidebar(hide) {
