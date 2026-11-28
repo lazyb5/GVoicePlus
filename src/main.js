@@ -358,6 +358,14 @@ function createWindow() {
         win.loadFile(titleBar.pageFile(), { query: titleBar.pageQuery(themePalette.get(appPath, startTheme)) });
     }
     guardPageNavigation(page.webContents);
+    if (titleBar.enabled() && process.platform === 'darwin') {   // macOS: the strip shows which page you're on (the native title no longer follows it)
+        const sendTitle = () => {
+            if (win.isDestroyed() || page.webContents.isDestroyed() || win.webContents.isDestroyed()) { return; }
+            win.webContents.send('titlebar-title', titleBar.pageLabel(page.webContents.getTitle()));
+        };
+        page.webContents.on('page-title-updated', sendTitle);
+        win.webContents.on('did-finish-load', sendTitle);
+    }
     if (titleBar.enabled()) { guardLocalWindow(win.webContents); }   // Windows/Linux: win itself only shows the title bar strip
     if (process.env.GV_DEVTOOLS) { page.webContents.openDevTools({ mode: 'detach' }); }
 
@@ -455,6 +463,7 @@ function createWindow() {
         if (!urlPolicy.isVoiceUrl(page.webContents.getURL())) { return; }   // the Google sign-in pages are left exactly as Google serves them
         const hideDialerSidebar = store.get('prefs.hideDialerSidebar') || constants.DEFAULT_HIDE_DIALER_SIDEBAR;
         cssInjector.showHideDialerSidebar(hideDialerSidebar);
+        cssInjector.showAltVersion(!!store.get('prefs.altVersion'));
         cssInjector.injectMotion();
         topBar.apply(page, hiddenTopBarItems());
         unreadWatcher.start(page);
@@ -1007,6 +1016,12 @@ listen(senderIsSettings, 'pref-change-hover-side-nav', isBool, (e, hover) => {
 listen(senderIsSettings, 'pref-change-collapse-side-nav', isBool, (e, collapse) => {
     savePref('collapseSideNav', collapse);
     sideNav.setCollapsed(page, collapse);
+});
+
+// Called when the "alternative version" checkbox has been checked/unchecked.
+listen(senderIsSettings, 'pref-change-alt-version', isBool, (e, on) => {
+    savePref('altVersion', on);
+    cssInjector.showAltVersion(on);
 });
 
 // Called when the "hide dialer sidebar" checkbox has been checked/unchecked.

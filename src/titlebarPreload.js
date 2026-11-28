@@ -23,6 +23,11 @@ contextBridge.exposeInMainWorld('gvTitleBar', {
             callback(c && typeof c === 'object' ? {bg: hex(c.bg), fg: hex(c.fg), hover: hex(c.hover)} : null);
         });
     },
+    // macOS: the label of the page being shown ("Messages"); a short plain string.
+    onTitle: (callback) => {
+        if (typeof callback !== 'function') { return; }
+        ipcRenderer.on('titlebar-title', (_event, t) => callback(typeof t === 'string' ? t.slice(0, 80) : ''));
+    },
     onMenuClosed: (callback) => {
         if (typeof callback === 'function') { ipcRenderer.on('titlebar-menu-closed', () => callback()); }
     }

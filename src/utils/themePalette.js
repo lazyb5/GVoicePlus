@@ -52,6 +52,7 @@ module.exports.get = function (appPath, theme) {
         scheme: luminance(toRgb(bg)) < 0.5 ? 'dark' : 'light',
         bg,
         backdrop: pick(vars.backdrop, bg),
+        card: pick(vars.card, bg),
         surface: pick(vars['container-high'], solid(vars.selection) && contrast(toRgb(vars.selection), fgRgb) >= 3 ? vars.selection : tint),
         fg,
         subtext: pick(vars.subtext, fg),

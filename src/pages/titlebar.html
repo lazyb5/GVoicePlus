@@ -16,9 +16,15 @@
         .menu { -webkit-app-region: no-drag; padding: 0 10px; height: 26px; line-height: 26px; border-radius: 4px;
                 cursor: default; background: transparent; color: inherit; border: 0; font: inherit; }
         .menu:hover, .menu.open { background: var(--hover); }
+        .mac .menu { display: none; }   /* macOS has its native menu bar */
+        #title { display: none; }
+        .mac #title { display: block; position: absolute; left: 0; right: 0; top: 0; line-height: 32px; text-align: center;
+                      font-size: 13px; font-weight: 600; pointer-events: none; opacity: .85; white-space: nowrap;
+                      overflow: hidden; text-overflow: ellipsis; padding: 0 90px; }
     </style>
 </head>
 <body>
+    <div id="title"></div>
     <div id="bar">
         <button class="menu" data-index="0">File</button>
         <button class="menu" data-index="1">Edit</button>
