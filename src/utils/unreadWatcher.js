@@ -6,9 +6,11 @@
 
 // Runs INSIDE the Google Voice page (stringified and executed there), so it must be fully self-contained.
 // Current Google Voice puts the unread count in each nav item's label (e.g. "Messages: 2 unread"); only the items above
-// the divider count (Calls, Messages, Voicemail; not Spam/Archive).  Returns null while the page isn't ready.
+// the divider count (Calls, Messages, Voicemail; not Spam/Archive).  Google has also shown Spam straight under Archive
+// with no divider, so those items are skipped by name as well.  Returns null while the page isn't ready.
 function countUnread() {
     if (!document.querySelector('gv-side-nav')) { return null; }
+    const SKIPPED = ['spam', 'archive', 'trash'];
     const seen = new Set();
     let total = 0;
     let found = false;
@@ -17,11 +19,15 @@ function countUnread() {
         const name = label.split(':')[0].trim().toLowerCase();
         if (seen.has(name)) { return; }   // the nav is drawn twice (icon rail and expanded drawer)
         seen.add(name);
+        if (SKIPPED.includes(name)) { return; }
         const m = label.match(/(\d+)\s*unread/i);
         if (m) { total += parseInt(m[1], 10); found = true; }
     });
     if (!found) {   // older markup: numbers in badge elements
         document.querySelectorAll('.mat-sidenav-content .navListItem:not(.menuDivider~.navListItem) .navItemBadge').forEach((n) => {
+            const item = n.closest && n.closest('.navListItem');
+            const itemName = ((item && item.getAttribute('aria-label')) || '').split(':')[0].trim().toLowerCase();
+            if (SKIPPED.includes(itemName)) { return; }
             const v = parseInt((n.textContent || '').trim(), 10);
             if (Number.isFinite(v)) { total += v; }
         });
