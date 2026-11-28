@@ -1,173 +1,139 @@
-/* M3 Vibrant look, shared by every m3-*.scss theme: tonal surfaces, rounded shapes and accent states.
-   Design language and palettes: https://github.com/luoshenshi/M3-Vibrant (MIT, (c) 2026 Kenzx).
-   Variables ($background, $backdrop, $card, $primary, ...) come from the generated theme file.
-   This file is included AFTER base/mappings, so its rules win ties with them. */
+/* M3 Vibrant look, shared by every m3-*.scss theme.  Palettes: https://github.com/luoshenshi/M3-Vibrant (MIT, (c) 2026 Kenzx).
+   Token-only: Google's current page is built on Angular Material 3 system tokens, so each theme just recolours those
+   tokens (and the Google bar's own tokens) and leaves Google's layout, spacing and shapes alone.
+   Variables ($background, $backdrop, $card, $primary, ...) come from the generated theme file. */
 
-/* Native controls and scrollbars should match the theme's light/dark mode */
+// Only some generated themes define this (text on tinted/selected surfaces); fall back to the main text colour
+$on-selection: $foreground !default;
+
+/* Google's current page is built on Angular Material 3 system tokens defined on .gv-root.  Overriding them recolours
+   Google's own design (compose box, bubbles, nav, cards) in place, so there are no layout rules and no padding changes. */
 html {
     color-scheme: $color-scheme;
 }
 
-/* ---- Surfaces: the outer layers sit on a darker backdrop, the panels float on top of it ---- */
-body.gv-root,
-.gv-page,
-mat-sidenav-container,
-mat-sidenav,
-header {
-    background-color: $backdrop;
+.gv-root,
+.gv-root.gv-page {
+    --mat-sys-background: #{$background};
+    --mat-sys-surface: #{$background};
+    --mat-sys-surface-bright: #{$background};
+    --mat-sys-surface-dim: #{$backdrop};
+    --mat-sys-surface-container-lowest: #{$background};
+    --mat-sys-surface-container-low: #{$container-high};
+    --mat-sys-surface-container: #{$card};
+    --mat-sys-surface-container-high: #{$selection};
+    --mat-sys-surface-container-highest: #{$selection};
+    --mat-sys-surface-variant: #{$card};
+    --mat-sys-surface-tint: #{$primary};
+    --mat-sys-on-background: #{$foreground};
+    --mat-sys-on-surface: #{$foreground};
+    // Secondary text, icons and placeholders: the palette's own grey is near-black in some light themes, so fade the themed text colour instead
+    --mat-sys-on-surface-variant: color-mix(in srgb, #{$foreground} 85%, #{$background});
+    --mat-sys-primary: #{$primary};
+    --mat-sys-on-primary: #{$on-primary};
+    --mat-focus-indicator-border-color: #{$primary-strong};
+    --mat-sys-primary-container: #{$primary-container};
+    --mat-sys-on-primary-container: #{$on-primary-container};
+    --mat-sys-secondary: #{$secondary};
+    --mat-sys-on-secondary: #{$on-primary};
+    --mat-sys-secondary-container: #{$primary-container};
+    --mat-sys-on-secondary-container: #{$on-primary-container};
+    --mat-sys-outline: color-mix(in srgb, #{$foreground} 65%, #{$background});
+    --mat-sys-outline-variant: #{$outline};
+    // Sent bubbles, the "Send new message" button and similar tonal fills use the *-fixed tokens
+    --mat-sys-primary-fixed: #{$primary-container};
+    --mat-sys-primary-fixed-dim: #{$primary};
+    --mat-sys-on-primary-fixed: #{$on-primary-container};
+    --mat-sys-on-primary-fixed-variant: #{$on-primary-container};
+    --mat-sys-secondary-fixed: #{$primary-container};
+    --mat-sys-secondary-fixed-dim: #{$secondary};
+    --mat-sys-on-secondary-fixed: #{$on-primary-container};
+    --mat-sys-on-secondary-fixed-variant: #{$on-primary-container};
+    --mat-sys-tertiary: #{$secondary};
+    --mat-sys-on-tertiary: #{$on-primary};
+    --mat-sys-tertiary-container: #{$selection};
+    --mat-sys-on-tertiary-container: #{$on-selection};
+    --mat-sys-tertiary-fixed: #{$selection};
+    --mat-sys-tertiary-fixed-dim: #{$secondary};
+    --mat-sys-on-tertiary-fixed: #{$on-selection};
+    --mat-sys-on-tertiary-fixed-variant: #{$on-selection};
+    --mat-sys-inverse-surface: #{$foreground};
+    --mat-sys-inverse-on-surface: #{$background};
+    --mat-sys-inverse-primary: #{$primary-container};
 }
 
-/* Floating panels: the whole thread-list column (the "Send new message" row AND the threads) is one rounded panel, and
-   so is the conversation, so each is a single colour.  A border in the backdrop colour creates the gap around a panel;
-   because the background is clipped to the padding box, the panel's own rounded corners show through it.
-   box-sizing keeps the borders inside the panels' existing size, otherwise the page grows and an unneeded scrollbar appears. */
-div.threads,
-gv-thread-details {
-    box-sizing: border-box;
-    background-color: $background;
-    background-clip: padding-box;
-    border: 6px solid $backdrop;
-    border-radius: 28px;
-    overflow: hidden;
+/* The Google bar on top (account menu and search) has its own token set, set directly on its obfuscated gb_* elements, so
+   an override on .gv-root can't reach it.  Matching by the gb_ prefix avoids depending on the exact class names. */
+[class*='gb_'] {
+    --gm3-sys-color-background: #{$backdrop};
+    --gm3-sys-color-surface: #{$card};
+    --gm3-sys-color-surface-variant: #{$card};
+    --gm3-sys-color-surface-container-lowest: #{$background};
+    --gm3-sys-color-surface-container-high: #{$selection};
+    --gm3-sys-color-on-surface: #{$foreground};
+    --gm3-sys-color-on-surface-variant: color-mix(in srgb, #{$foreground} 85%, #{$background});
+    --gm3-sys-color-primary: #{$primary};
+    --gm3-sys-color-outline: color-mix(in srgb, #{$foreground} 65%, #{$background});
+    --gm3-sys-color-outline-variant: #{$outline};
+    --gm3-sys-color-secondary-fixed: #{$primary-container};
+    --gm3-sys-color-on-secondary-fixed: #{$on-primary-container};
 }
 
-/* The call sidebar (dialer, in-call screen) is a floating panel too, like the thread list and conversation. */
-gv-call-sidebar > div.root {
-    box-sizing: border-box;
-    background-color: $background;
-    background-clip: padding-box;
-    border: 6px solid $backdrop;
-    border-radius: 28px;
-    overflow: hidden;
+/* Links in the conversation list's previews use the browser's default blue; follow the surrounding text instead (bubble links
+   already follow Google's own tokens) */
+gv-annotation.preview a {
+    color: inherit;
 }
 
-/* Inside the list panel everything is just the panel colour */
-gv-thread-list {
-    background-color: transparent;
+/* The compose text uses the secondary-text token while the conversation uses the main one; make them match */
+.da .message-input {
+    color: $foreground;
 }
 
-/* ---- No hard separator lines: the tonal surfaces already separate the sections ---- */
-.gv-page > div,
-div.header,
-div.message-entry-container,
-mat-drawer.drawer,
-mat-divider {
-    border-color: transparent;
+/* "Send new message" is the one control that takes the raw accent colour for its text and icon, which stands out from the
+   rest of the palette in several themes; use the normal text colour */
+.da .threads-header .threads-button,
+.da .threads-header .threads-button mat-icon,
+.threads-header .threads-button mat-icon {
+    color: $foreground;
 }
 
-/* The one divider kept is the faint one between the nav groups */
-.menuDivider {
-    background-color: $outline;
+/* The dialer's number/name field is a bare <input> with no colour rule, so it falls back to the browser's black */
+.input-container input.input {
+    color: $foreground;
+    caret-color: $primary;
 }
 
-/* Outlined controls (e.g. "Receiving calls") get a quiet outline */
-button.chip {
-    border-color: $outline;
+/* Filter chips (Calls, Voicemail): the dropdown arrow inherits the button's default black.  Use the secondary-text colour. */
+button.chip mat-icon.dropdown-arrow {
+    color: var(--mat-sys-on-surface-variant);
 }
 
-/* ---- Scrollbars: slim, always visible but quiet, a little stronger on hover ---- */
-::-webkit-scrollbar {
-    width: 12px;
-    height: 12px;
-    background: transparent;
+/* Google hard-codes green (rgb(30,142,62)) for the chip icon and the received-call arrows; use the theme's accent.
+   Missed-call red is left alone because it carries meaning. */
+.icon-green {
+    color: var(--mat-sys-primary);
 }
 
-::-webkit-scrollbar-track {
-    background: transparent;
+/* Call-direction icons: Google hard-codes green for received and blue for outgoing (missed stays red because it carries
+   meaning).  Received uses the accent, outgoing the secondary colour. */
+.gv-root,
+.gv-root.gv-page {
+    --gv-call-incoming: var(--mat-sys-primary);
+    --gv-call-outgoing: var(--mat-sys-secondary);
 }
 
-::-webkit-scrollbar-thumb {
-    background-color: rgba($foreground, 0.28);
-    background-clip: content-box;
-    border: 3px solid transparent;
-    border-radius: 9999px;
-    min-height: 40px;
+.gv-root mat-icon.gv-call.incoming {
+    color: var(--mat-sys-primary);
 }
 
-::-webkit-scrollbar-thumb:hover {
-    background-color: rgba($foreground, 0.5);
+/* outgoing is Google's default (no modifier class); :not() keeps the missed-call red intact */
+.gv-root mat-icon.gv-call:not(.incoming):not(.missed) {
+    color: var(--mat-sys-secondary);
 }
 
-::-webkit-scrollbar-corner {
-    background: transparent;
-}
-
-/* ---- Navigation: the active destination is a tinted pill; badges use the accent ---- */
-gv-side-nav a.navListItem.active,
-gv-side-nav a[aria-current='page'] {
-    background-color: $primary-container;
-    border-radius: 9999px;
-}
-
-gv-side-nav a.navListItem.active mat-icon,
-gv-side-nav a[aria-current='page'] mat-icon {
-    color: $on-primary-container;
-}
-
-gv-side-nav .mat-badge-content {
-    background-color: $primary;
-    color: $on-primary;
-}
-
-/* ---- Thread list: rounded rows, selected row in the tinted container ---- */
-gv-thread-list-item .container {
-    border-radius: 16px;
-}
-
-gv-thread-list-item .container.active {
-    background-color: $primary-container;
-}
-
-/* A hovered row takes the darker "selection" tint (shared mappings), so its text needs the deeper shade too.  Declared
-   before the .active rule so a selected row keeps its own colour. */
-$on-selection: $foreground !default;
-
-gv-thread-list-item .container:hover .title,
-gv-thread-list-item .container:hover gv-annotation.participants,
-gv-thread-list-item .container:hover .subtitle gv-annotation,
-gv-thread-list-item .container:hover .subtitle .timestamp,
-gv-thread-list-item .container:hover .subtitle .duration,
-gv-thread-list-item .container:hover .timestamp {
-    color: $on-selection;
-}
-
-gv-thread-list-item .container.active .title,
-gv-thread-list-item .container.active gv-annotation.participants,
-gv-thread-list-item .container.active .subtitle gv-annotation,
-gv-thread-list-item .container.active .subtitle .timestamp,
-gv-thread-list-item .container.active .subtitle .duration,
-gv-thread-list-item .container.active .timestamp {
-    color: $on-primary-container;
-}
-
-/* ---- Messages: rounder bubbles (sent bubbles use the accent via the shared mappings) ---- */
-gv-message-item .bubble {
-    border-radius: 20px;
-}
-
-/* Incoming bubbles sit on the darker "selection" tint, so their text uses the deeper shade (light themes; dark themes
-   leave $on-selection equal to $foreground). */
-gv-message-item .message-row:not(.outgoing) .bubble {
-    color: $on-selection;
-}
-
-/* ---- Message box: a tonal pill ---- */
-gv-message-entry textarea {
-    background-color: $container-high;
-    border-radius: 12px;
-    padding-left: 12px;   /* keeps the caret clear of the rounded edge */
-}
-
-/* The shared base paints this box with the selection tint, which needs the deeper text shade.  The longer selector is so
-   it wins over the base rule's own specificity. */
-gv-message-entry .message-input-container textarea.message-input,
-gv-message-entry .message-input-container textarea.message-input::placeholder {
-    color: $on-selection;
-}
-
-/* ---- Cards on the "nothing selected" screens ---- */
-mat-card,
-gv-borderless-card {
-    border-radius: 28px;
-    background-color: $container-high;
+/* The Voice logo in the Google bar is a fixed multi-colour PNG.  Keep its own shape but paint it one flat colour, the theme's
+   accent: an SVG colour matrix zeroes the image's colours, adds the accent and keeps the transparency. */
+img[src*='productlogos/voice'] {
+    filter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='f' color-interpolation-filters='sRGB'%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 #{red($primary) * 0.00392157} 0 0 0 0 #{green($primary) * 0.00392157} 0 0 0 0 #{blue($primary) * 0.00392157} 0 0 0 1 0'/%3E%3C/filter%3E%3C/svg%3E#f");
 }

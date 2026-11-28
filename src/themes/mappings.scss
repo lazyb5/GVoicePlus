@@ -23,11 +23,14 @@ gv-side-nav {
     @extend %side-nav;
 }
 
-gmat-nav-list .navListItem {
+gmat-nav-list .navListItem,
+gv-side-nav a.navListItem {
     @extend %side-nav-item;
 }
 
-gv-side-nav a.navListItem.gmat-list-item-active {
+gv-side-nav a.navListItem.gmat-list-item-active,
+gv-side-nav a.navListItem.active,
+gv-side-nav a.navListItem[aria-current='page'] {
     @extend %side-nav-item-active;
 }
 
@@ -43,7 +46,7 @@ div[class='mat-ripple container ng-star-inserted'] {
     @extend %side-nav-item-badge;
 }
 
-body .gvPageRoot .unread {
+body.gv-root .unread {
     @extend %side-nav-item-active;
 }
 
@@ -56,25 +59,28 @@ gv-messaging-view md-content { // Message view when clicking someones name after
     @extend %conversation;
 }
 
-gv-message-list-header > div {
+gv-message-list-header > div,
+gv-thread-details-header .header {
     @extend %conversation-header;
 }
 
 gv-message-list-header [gv-test-id='conversation-title'],
 gv-message-list-header [gv-test-id='conversation-subtitle'],
+gv-thread-details-header .header-title,
+gv-thread-details-header .secondary-text,
 [aria-label='Group message'] {
     @extend %conversation-title;
 }
 
-body .gvPageRoot .title {
+body.gv-root .title {
     @extend %conversation-title;
 }
 
-body .gvPageRoot .primary-text {
+body.gv-root .primary-text {
     @extend %conversation-title;
 }
 
-body .gvPageRoot .timestamp.read {
+body.gv-root .timestamp.read {
     @extend %conversation-title;
 }
 
@@ -93,16 +99,17 @@ gv-message-item [layout-align='start start'] [gv-test-id='bubble'] {
     @extend %conversation-message-recieved;
 }
 
-body .gvPageRoot .container {
+body.gv-root .container {
     @extend %conversation-summary;
 }
 
 
-body .gvPageRoot .incoming .bubble {
+body.gv-root .message-row:not(.outgoing) .bubble {
     @extend %conversation-message-recieved;
 }
 
-gv-message-item [layout-align='start end'] [gv-test-id='bubble'] {
+gv-message-item [layout-align='start end'] [gv-test-id='bubble'],
+gv-message-item .message-row.outgoing .bubble {
     @extend %conversation-message-sent;
 }
 

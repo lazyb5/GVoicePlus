@@ -18,5 +18,4 @@ $color-scheme: light;                   // for native controls and scrollbars
 $on-selection: #853905;                 // text on selected rows, incoming bubbles and the message box
 $detail-opacity: 0.9;                   // secondary text dimming (dark themes use 0.8)
 
-@use 'base';
 @use 'm3';

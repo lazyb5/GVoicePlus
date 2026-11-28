@@ -1,17 +1,17 @@
-/* Color palette */
-$background: #282a36;
-$foreground: #CCCCCC;
-$primary: #6272a4;
-$secondary: #bd93f9;
-$selection: #44475a;
+/* Classic "dracula" palette.  Token-only, like the M3 themes: the shared look is in m3.scss. */
+$background: #282a36;                   // page colour
+$foreground: #cccccc;                   // main text colour
+$backdrop: #2d2f3a;                     // behind the cards
+$card: #32343f;                         // raised surface
+$container-high: #3e404a;               // tonal surface between main and card
+$selection: #44475a;                    // selected row / card
+$primary: #6272a4;                      // accent (buttons, sent bubbles)
+$primary-strong: #bcbfc6;               // accent, pressed
+$on-primary: #ffffff;                   // text/icons on the accent
+$primary-container: #515c83;            // tinted container for active/selected states
+$on-primary-container: #ffffff;         // text/icons on that container
+$secondary: #bd93f9;                    // highlight
+$outline: rgba(204, 204, 204, 0.12);    // dividers
+$color-scheme: dark;                    // for native controls and scrollbars
 
-@use 'base';
-
-%side-nav {
-    border-right: 1px solid $foreground;
-}
-
-/** Hacky border color fix for conversation list */
-%conversation > div {
-    border-color: $foreground;
-}
+@use 'm3';

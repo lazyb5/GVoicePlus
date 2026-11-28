@@ -1,43 +1,18 @@
+/* Classic "cerulean" palette.  Token-only, like the M3 themes: the shared look is in m3.scss. */
+$background: #ffffff;                   // page colour
+$foreground: #3b4147;                   // main text colour
+$backdrop: #f9f9f9;                     // behind the cards
+$card: #f7f7f8;                         // raised surface
+$container-high: #e8e8ea;               // tonal surface between main and card
+$selection: #e6e6e7;                    // selected row / card
+$primary: #2fa4e7;                      // accent (buttons, sent bubbles)
+$primary-strong: #39505f;               // accent, pressed
+$on-primary: #1a1a1a;                   // text/icons on the accent
+$primary-container: #6dbfee;            // tinted container for active/selected states
+$on-primary-container: #1a1a1a;         // text/icons on that container
+$secondary: #73a839;                    // highlight
+$outline: rgba(59, 65, 71, 0.12);       // dividers
+$color-scheme: light;                   // for native controls and scrollbars
+$on-selection: #3b4147;                 // text on selected rows and incoming bubbles
 
-/* Color Palette */
-$background: white;
-$foreground: #3b4147;                 // was #495057: too faint once dimmed on the selected row
-$primary: #2fa4e7;
-$on-primary: #1a1a1a;                 // text in sent bubbles; white on this blue was ~2.8:1
-$secondary: #73a839;
-$selection: rgba(73, 80, 87, 0.14);   // was 0.6: grey text on a mid-grey row/bubble was ~2.7:1
-
-@use 'base';
-
-/* Override some of the default values of base.css. Thats why they come after the include */
-%navbar {
-    background-image: linear-gradient(#04519b, #033c73 60%, #02325f);
-    background-repeat: no-repeat;
-}
-
-%navbar-title,
-%navbar svg {
-    color: $background;
-}
-
-%navbar input,
-%navbar input::placeholder,
-%navbar-search svg {
-    color: $foreground;
-}
-
-%navbar input::placeholder {
-    opacity: .7;
-}
-
-%conversation-message-recieved {
-    background-image: linear-gradient(#88c149, #73a839 60%, #699934);
-    background-repeat: no-repeat;
-    color: $background;
-}
-
-%conversation-message-sent {
-    background-image: linear-gradient(#54b4eb, #2fa4e7 60%, #1d9ce5);
-    background-repeat: no-repeat;
-    color: $background;
-}
+@use 'm3';

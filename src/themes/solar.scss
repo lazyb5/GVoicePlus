@@ -1,16 +1,17 @@
+/* Classic "solar" palette.  Token-only, like the M3 themes: the shared look is in m3.scss. */
+$background: #002b36;                   // page colour
+$foreground: #ffffff;                   // main text colour
+$backdrop: #08313c;                     // behind the cards
+$card: #0f3842;                         // raised surface
+$container-high: #224851;               // tonal surface between main and card
+$selection: #839496;                    // selected row / card
+$primary: #2aa198;                      // accent (buttons, sent bubbles)
+$primary-strong: #dff1f0;               // accent, pressed
+$on-primary: #1a1a1a;                   // text/icons on the accent
+$primary-container: #1d7e7b;            // tinted container for active/selected states
+$on-primary-container: #ffffff;         // text/icons on that container
+$secondary: #b58900;                    // highlight
+$outline: rgba(255, 255, 255, 0.12);    // dividers
+$color-scheme: dark;                    // for native controls and scrollbars
 
-/* Color Palette */
-
-$background: #002b36;
-$foreground: white;
-$primary: #2aa198;
-$secondary: #b58900 ;
-$selection: #839496;
-
-
-@use 'base';
-
-/** Hacky border color fix for conversation list */
-%conversation > div {
-    border-color: $foreground;
-}
+@use 'm3';

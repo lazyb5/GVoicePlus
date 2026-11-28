@@ -1,117 +1,17 @@
-/* Color Palette */
+/* Classic "demo" palette.  Token-only, like the M3 themes: the shared look is in m3.scss. */
+$background: #002b36;                   // page colour
+$foreground: #93a1a1;                   // main text colour
+$backdrop: #042f39;                     // behind the cards
+$card: #09323c;                         // raised surface
+$container-high: #143b44;               // tonal surface between main and card
+$selection: #1d434b;                    // selected row / card
+$primary: #2aa198;                      // accent (buttons, sent bubbles)
+$primary-strong: #83a1a0;               // accent, pressed
+$on-primary: #1a1a1a;                   // text/icons on the accent
+$primary-container: #1d7e7b;            // tinted container for active/selected states
+$on-primary-container: #ffffff;         // text/icons on that container
+$secondary: #b58900;                    // highlight
+$outline: rgba(147, 161, 161, 0.12);    // dividers
+$color-scheme: dark;                    // for native controls and scrollbars
 
-$background: #002b36;
-$foreground: rgb(0, 0, 0);
-$primary: #2aa198;
-$secondary: #b58900;
-$selection: #839496;
-
-@use 'base';
-
-/** Debugging Styles for Demo Theme */
-
-/* Navbar */
-%navbar {
-    background-color: red; // Red for navbar
-}
-
-%navbar-title,
-%navbar input,
-%navbar input::placeholder,
-%navbar svg,
-%navbar-search svg {
-    color: $foreground; // Keep text readable
-}
-
-%navbar-search {
-    background-color: rgb(92, 255, 71); // Tomato (light red) for the search bar to distinguish it from the rest of the navbar
-}
-
-/* Side Nav */
-%side-nav {
-    background-color: green; // Green for side navigation
-}
-
-%side-nav-item {
-    background-color: lightgreen; // Light green for side nav items to distinguish individual items from the container
-    color: $foreground; // Ensure text remains visible
-}
-
-%side-nav-item-active {
-    background-color: purple; // Purple to indicate the active side nav item
-}
-
-%side-nav-item-badge {
-    background-color: violet; // Violet for side nav badges
-}
-
-/* Conversation */
-%conversation {
-    background-color: rgb(0, 204, 255); // Yellow for main conversation area
-    color: $foreground; // Text remains visible
-}
-
-%conversation-header {
-    background-color: orange; // Orange for the conversation header
-    color: $foreground;
-}
-
-%conversation-footer {
-    background-color: orange; // Orange for the conversation footer (to match header)
-    color: $foreground;
-}
-
-%conversation-message-recieved {
-    background-color: $secondary; // Use secondary color for received messages
-    color: $foreground;
-}
-
-%conversation-message-sent {
-    background-color: $primary; // Use primary color for sent messages
-    color: $foreground;
-}
-
-/* Lists */
-%list {
-    background-color: #004d40; // Teal dark for general list area to differentiate from others
-}
-
-%list-item {
-    background-color: pink; // Pink for list items (e.g., contacts, message threads)
-    color: $foreground; // Ensure visibility of text on pink
-}
-
-%list-item svg {
-    color: black; // Black for any SVGs within list items for better contrast
-}
-
-%list-item-active,
-%list-item:hover {
-    background-color: cyan; // Cyan for active or hovered list items to differentiate from others
-}
-
-%list-item-heading,
-%list-item-detail {
-    color: $foreground; // Ensure text is visible on pink background
-}
-
-/* Dial Pad */
-%dial-pad {
-    background-color: blue; // Blue for dial pad
-    color: $foreground; // Ensure text is visible on blue
-}
-
-%dial-pad-button {
-    background-color: lightblue; // Light blue for dial pad buttons
-    color: $foreground;
-}
-
-%dial-pad-button:hover {
-    background-color: darkblue; // Dark blue for hover state to indicate interaction
-}
-
-%dial-pad-toggle {
-    background-color: navy; // Navy for dial pad toggle to distinguish from dial pad area
-    color: $foreground; // Ensure visibility of toggle text
-}
-
+@use 'm3';
