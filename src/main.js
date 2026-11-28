@@ -336,6 +336,7 @@ function createWindow() {
     page = win;
     if (titleBar.enabled()) {
         const view = new WebContentsView({ webPreferences: pagePrefs });
+    contextMenu({ window: view.webContents, showSaveImage: true, showInspectElement: true });   // the page lives in this view, so the right-click menu must be attached to it
         view.setBackgroundColor(themeBackground(startTheme));
         win.contentView.addChildView(view);
         const layoutPage = () => {
