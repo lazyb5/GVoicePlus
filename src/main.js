@@ -25,6 +25,7 @@ const startMenuShortcut = require('./utils/startMenuShortcut');
 const icoFile = require('./utils/icoFile');
 const permissionPolicy = require('./utils/permissionPolicy');
 const { notificationShim } = require('./utils/notificationShim');
+const markAllRead = require('./utils/markAllRead');
 
 // Constants
 const store = new Store();
@@ -377,6 +378,7 @@ function createWindow() {
             submenu: [
                 {label: '&Reload',        click: () => {loadGoogleVoice();}},     // Reload Google Voice within our main window
                 {label: 'Go to &website', click: () => {loadGoogleVoice(true);}}, // Open Google Voice externally in the user's browser
+                {label: 'Mark &all as read',  click: () => {markAllRead.run(page);}},
                 {type:  'separator'},
                 {label: '&Settings',      click: () => {showSettingsWindow()}},   // Open/display our Settings window
                 {type:  'separator'},
