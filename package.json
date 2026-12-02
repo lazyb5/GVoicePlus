@@ -15,7 +15,10 @@
       "icon": "build/icon.icns",
       "electronLanguages": [
         "en"
-      ]
+      ],
+      "hardenedRuntime": true,
+      "entitlements": "build/entitlements.mac.plist",
+      "entitlementsInherit": "build/entitlements.mac.plist"
     },
     "dmg": {
       "icon": false
