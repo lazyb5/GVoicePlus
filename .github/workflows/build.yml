@@ -35,3 +35,12 @@ jobs:
           # If the commit is tagged with a version (e.g. "v1.0.0"),
           # release the app after building
           release: ${{ startsWith(github.ref, 'refs/tags/v') }}
+
+      - name: Check Mac app has the microphone entitlement
+        if: runner.os == 'macOS'
+        run: |
+          APP=$(find dist -maxdepth 3 -name GVoicePlus.app | head -1)
+          test -n "$APP" || { echo "no packaged app found"; exit 1; }
+          codesign -d --entitlements :- "$APP" > entitlements.plist
+          plutil -p entitlements.plist | grep -q '"com.apple.security.device.audio-input" => true' \
+            || { echo "audio-input entitlement missing from $APP"; exit 1; }
