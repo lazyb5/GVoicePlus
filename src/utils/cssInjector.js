@@ -5,7 +5,8 @@ const { SHOW_CLASS, setHidden } = require('./dialerButton');
 const THEMES_DIR = ['src', 'themes'];
 const SHARED = ['base.scss', 'mappings.scss', 'm3.scss'];   // pieces that every theme is built from
 // The dialer button on the Calls page (dialerButton.js) lifts this by putting SHOW_CLASS on <html>.
-const HIDE_DIALER_SIDEBAR_CSS = `html:not(.${SHOW_CLASS}) gv-call-sidebar { display: none }
+// The sidebar stays visible while a call is active (.active-call-wrapper exists only during a call), so the in-call controls show.
+const HIDE_DIALER_SIDEBAR_CSS = `html:not(.${SHOW_CLASS}) gv-call-sidebar:not(:has(.active-call-wrapper)) { display: none }
 @keyframes gvp-dialer-in { from { opacity: 0; transform: translateX(16px) } to { opacity: 1; transform: none } }
 html.${SHOW_CLASS} gv-call-sidebar { animation: gvp-dialer-in .2s ease-out }
 @media (prefers-reduced-motion: reduce) { html.${SHOW_CLASS} gv-call-sidebar { animation: none } }`;
