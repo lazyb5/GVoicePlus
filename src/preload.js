@@ -88,7 +88,7 @@ function pageSideNav(navPrefs) {
     // checks answer "narrow", at any window width.  Every other query passes through untouched.
     (() => {
         try {
-            const FORCED = new Set(['(max-width: 999.99px)', '(max-width: 1019.99px)']);
+            const FORCED = new Set(['(max-width: 999.99px)', '(max-width: 1019.99px)', '(max-width: 1139.99px)']);
             const original = window.matchMedia.bind(window);
             const refreshers = new Set();
             window.__gvForceNarrow = !!navPrefs.collapse;
