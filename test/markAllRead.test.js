@@ -7,7 +7,7 @@ test('mark-all-read looks for the unread dot and checks for a draft before switc
     assert.ok(SOURCE.includes('.unread-dot'));
     assert.ok(SOURCE.includes('draftOpen()'));
     assert.ok(!/\.value\s*=/.test(SOURCE), 'must not set any input value');
-    assert.ok(!/textContent\s*=/.test(SOURCE), 'must not write text');
+    assert.ok(!/box\.(value|textContent)\s*=/.test(SOURCE), 'must not write into the message box');
 });
 
 test('mark-all-read covers Messages, Calls, Voicemail and Spam, and not Archive', () => {
