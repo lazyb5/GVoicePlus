@@ -1,7 +1,8 @@
 // "Mark all as read" (File menu).  Google Voice marks a conversation read when it is opened, so this opens each unread
-// row on the Messages, Calls, Voicemail and Spam lists in turn, then goes back to the tab you were on.  It stops, and says why,
-// when the open conversation has unsent text (switching drops it).  A row that will not clear is skipped for the rest of
-// its list.  Archive is not touched.  Nothing is typed into or cleared in any message box.
+// row on the Messages, Calls, Voicemail and Spam lists in turn, then goes back to the tab you were on.  While it runs a
+// panel covers the window, so the switching is not shown.  It stops, and says why, when the open conversation has unsent
+// text (switching drops it).  A row that will not clear is skipped for the rest of its list.  Archive is not touched.
+// Nothing is typed into or cleared in any message box.
 
 // Runs INSIDE the Google Voice page (it is stringified and executed there), so it must be self-contained.
 async function pageMarkAllRead(maxThreads, waitMs, tabs) {
@@ -19,6 +20,20 @@ async function pageMarkAllRead(maxThreads, waitMs, tabs) {
         const a = document.querySelector("gv-side-nav a.navListItem[aria-current='page'], gv-side-nav a.navListItem.active");
         return a ? (a.getAttribute('aria-label') || '').split(':')[0].trim() : null;
     };
+
+    // The cover: the page's own background and text colour, so it looks like the page is simply still.
+    const panel = document.createElement('div');
+    const note = document.createElement('div');
+    const pageEl = document.querySelector('.messaging-view, gv-threads-view') || document.body;
+    panel.id = 'gvp-mark-all-cover';
+    panel.setAttribute('role', 'status');
+    panel.style.cssText = 'position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;'
+        + `background:${getComputedStyle(pageEl).backgroundColor};color:${getComputedStyle(document.body).color};font:16px system-ui,sans-serif;`;
+    note.textContent = 'Marking as read…';
+    panel.appendChild(note);
+    document.body.appendChild(panel);
+    const show = (text) => { note.textContent = text; };
+
     const openTab = async (name) => {
         const a = navItem(name);
         if (!a) { return false; }
@@ -33,30 +48,34 @@ async function pageMarkAllRead(maxThreads, waitMs, tabs) {
     let stop = null;
     let total = 0;
 
-    for (const name of tabs) {
-        if (!(await openTab(name))) { results.push({ tab: name, marked: 0, reason: 'tab not found' }); continue; }
-        let marked = 0;
-        let reason = 'done';
-        const tried = new Set();
-        while (total < maxThreads) {
-            const row = rows().find(isUnread);
-            if (!row) { break; }
-            if (draftOpen()) { reason = 'The open conversation has unsent text'; stop = { tab: name, reason }; break; }
-            const key = keyOf(row);
-            if (tried.has(key)) { reason = 'A conversation would not clear'; break; }
-            tried.add(key);
-            (row.querySelector('.container') || row).click();
-            await sleep(waitMs);
-            marked++;
-            total++;
+    try {
+        for (const name of tabs) {
+            if (!(await openTab(name))) { results.push({ tab: name, marked: 0, reason: 'tab not found' }); continue; }
+            let marked = 0;
+            let reason = 'done';
+            const tried = new Set();
+            while (total < maxThreads) {
+                const row = rows().find(isUnread);
+                if (!row) { break; }
+                if (draftOpen()) { reason = 'The open conversation has unsent text'; stop = { tab: name, reason }; break; }
+                const key = keyOf(row);
+                if (tried.has(key)) { reason = 'A conversation would not clear'; break; }
+                tried.add(key);
+                (row.querySelector('.container') || row).click();
+                await sleep(waitMs);
+                marked++;
+                total++;
+                show(`Marking as read… ${total}`);
+            }
+            if (total >= maxThreads && reason === 'done') { reason = 'Stopped at the limit'; }
+            results.push({ tab: name, marked, reason });
+            if (stop) { break; }
         }
-        if (total >= maxThreads && reason === 'done') { reason = 'Stopped at the limit'; }
-        results.push({ tab: name, marked, reason });
-        if (stop) { break; }
+        if (start && activeName() !== start && navItem(start)) { navItem(start).click(); }
+        return { results, stop, total };
+    } finally {
+        panel.remove();
     }
-
-    if (start && activeName() !== start && navItem(start)) { navItem(start).click(); }
-    return { results, stop, total };
 }
 
 const MAX_THREADS = 200;
