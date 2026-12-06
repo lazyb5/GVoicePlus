@@ -17,3 +17,8 @@ test('mark-all-read covers Messages, Calls, Voicemail and Spam, and not Archive'
     assert.ok(SOURCE.includes('"Spam"'));
     assert.ok(!SOURCE.includes('"Archive"'));
 });
+
+test('mark-all-read has a cancel button that stops the loop', () => {
+    assert.ok(SOURCE.includes('Cancel'));
+    assert.ok(SOURCE.includes('!cancelled'));
+});

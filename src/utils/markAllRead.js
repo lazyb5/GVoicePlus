@@ -29,8 +29,15 @@ async function pageMarkAllRead(maxThreads, waitMs, tabs) {
     panel.setAttribute('role', 'status');
     panel.style.cssText = 'position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;'
         + `background:${getComputedStyle(pageEl).backgroundColor};color:${getComputedStyle(document.body).color};font:16px system-ui,sans-serif;`;
+    let cancelled = false;
+    const cancel = document.createElement('button');
+    cancel.textContent = 'Cancel';
+    cancel.style.cssText = 'margin-left:16px;padding:6px 14px;font:inherit;color:inherit;background:transparent;'
+        + 'border:1px solid currentColor;border-radius:16px;cursor:pointer;';
+    cancel.addEventListener('click', () => { cancelled = true; cancel.disabled = true; cancel.textContent = 'Cancelling…'; });
     note.textContent = 'Marking as read…';
     panel.appendChild(note);
+    panel.appendChild(cancel);
     document.body.appendChild(panel);
     const show = (text) => { note.textContent = text; };
 
@@ -50,11 +57,12 @@ async function pageMarkAllRead(maxThreads, waitMs, tabs) {
 
     try {
         for (const name of tabs) {
+            if (cancelled) { break; }
             if (!(await openTab(name))) { results.push({ tab: name, marked: 0, reason: 'tab not found' }); continue; }
             let marked = 0;
             let reason = 'done';
             const tried = new Set();
-            while (total < maxThreads) {
+            while (total < maxThreads && !cancelled) {
                 const row = rows().find(isUnread);
                 if (!row) { break; }
                 if (draftOpen()) { reason = 'The open conversation has unsent text'; stop = { tab: name, reason }; break; }
@@ -68,6 +76,7 @@ async function pageMarkAllRead(maxThreads, waitMs, tabs) {
                 show(`Marking as read… ${total}`);
             }
             if (total >= maxThreads && reason === 'done') { reason = 'Stopped at the limit'; }
+            if (cancelled && reason === 'done') { reason = 'Cancelled'; stop = { tab: name, reason }; }
             results.push({ tab: name, marked, reason });
             if (stop) { break; }
         }
