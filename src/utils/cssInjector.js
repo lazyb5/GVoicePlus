@@ -12,7 +12,7 @@ html.${SHOW_CLASS} gv-call-sidebar { animation: gvp-dialer-in .2s ease-out }
 @media (prefers-reduced-motion: reduce) { html.${SHOW_CLASS} gv-call-sidebar { animation: none } }`;
 
 // "Alternative version" (flat): the thread list, its header and the left sidebar take the flat colour (every theme defines --mat-sys-background).
-const ALT_VERSION_CSS = `.messaging-view, .threads-header, gv-side-nav, gv-threads-view { background-color: var(--mat-sys-background) !important; }`;
+const ALT_VERSION_CSS = `.messaging-view, .threads-header, .threads-view-container, gv-side-nav, gv-threads-view { background-color: var(--mat-sys-background) !important; }`;
 
 // A little life for the Google Voice page: soft colour fades on hover/selection, a slight grow on the dial pad button.
 // Only colours and transforms are animated (cheap, no layout work), it is plain CSS (nothing runs while you use the app)
