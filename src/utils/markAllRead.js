@@ -1,7 +1,7 @@
 // "Mark all as read" (File menu).  Google Voice marks a conversation read when it is opened, so this opens each unread
-// row on the Messages, Calls and Voicemail lists in turn, then goes back to the tab you were on.  It stops, and says why,
+// row on the Messages, Calls, Voicemail and Spam lists in turn, then goes back to the tab you were on.  It stops, and says why,
 // when the open conversation has unsent text (switching drops it).  A row that will not clear is skipped for the rest of
-// its list.  Spam and Archive are not touched.  Nothing is typed into or cleared in any message box.
+// its list.  Archive is not touched.  Nothing is typed into or cleared in any message box.
 
 // Runs INSIDE the Google Voice page (it is stringified and executed there), so it must be self-contained.
 async function pageMarkAllRead(maxThreads, waitMs, tabs) {
@@ -61,7 +61,7 @@ async function pageMarkAllRead(maxThreads, waitMs, tabs) {
 
 const MAX_THREADS = 200;
 const WAIT_MS = 1200;
-const TABS = ['Messages', 'Calls', 'Voicemail'];
+const TABS = ['Messages', 'Calls', 'Voicemail', 'Spam'];
 const SOURCE = `(${pageMarkAllRead.toString()})(${MAX_THREADS}, ${WAIT_MS}, ${JSON.stringify(TABS)});`;
 
 // Runs the loop on the Google Voice page and reports the result as a notification.
