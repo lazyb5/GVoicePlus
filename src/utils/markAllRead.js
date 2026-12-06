@@ -21,6 +21,11 @@ async function pageMarkAllRead(maxThreads, waitMs, tabs) {
         return a ? (a.getAttribute('aria-label') || '').split(':')[0].trim() : null;
     };
 
+    // Only tabs whose sidebar label shows unread items are opened ("Spam: 1 unread"); the rest are skipped.
+    const hasUnread = (name) => { const a = navItem(name); return !!a && /\d+\s*unread/i.test(a.getAttribute('aria-label') || ''); };
+    const toVisit = tabs.filter(hasUnread);
+    if (toVisit.length === 0) { return { results: [], stop: null, total: 0, nothing: true }; }
+
     // The cover: the page's own background and text colour, so it looks like the page is simply still.
     const panel = document.createElement('div');
     const note = document.createElement('div');
@@ -56,7 +61,7 @@ async function pageMarkAllRead(maxThreads, waitMs, tabs) {
     let total = 0;
 
     try {
-        for (const name of tabs) {
+        for (const name of toVisit) {
             if (cancelled) { break; }
             if (!(await openTab(name))) { results.push({ tab: name, marked: 0, reason: 'tab not found' }); continue; }
             let marked = 0;
@@ -98,7 +103,7 @@ function run(page) {
     return page.webContents.executeJavaScript(SOURCE).then((result) => {
         const parts = result.results.map((r) => `${r.tab} ${r.marked}`).join(', ');
         const stopped = result.stop ? ` Stopped: ${result.stop.reason}.` : '';
-        const body = `Marked as read: ${parts}.${stopped}`;
+        const body = result.nothing ? 'Nothing unread on Messages, Calls, Voicemail or Spam.' : `Marked as read: ${parts}.${stopped}`;
         new Notification({ title: 'Mark all as read', body }).show();
         console.log(`[markAllRead] ${body}`);
         return result;

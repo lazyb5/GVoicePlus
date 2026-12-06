@@ -22,3 +22,8 @@ test('mark-all-read has a cancel button that stops the loop', () => {
     assert.ok(SOURCE.includes('Cancel'));
     assert.ok(SOURCE.includes('!cancelled'));
 });
+
+test('mark-all-read skips tabs with no unread count and exits when none have one', () => {
+    assert.ok(SOURCE.includes('toVisit'));
+    assert.ok(SOURCE.includes('nothing: true'));
+});
