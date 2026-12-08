@@ -103,7 +103,10 @@ function run(page) {
     return page.webContents.executeJavaScript(SOURCE).then((result) => {
         const parts = result.results.map((r) => `${r.tab} ${r.marked}`).join(', ');
         const stopped = result.stop ? ` Stopped: ${result.stop.reason}.` : '';
-        const body = result.nothing ? 'Nothing unread on Messages, Calls, Voicemail or Spam.' : `Marked as read: ${parts}.${stopped}`;
+        const nothingMarked = !result.stop && result.total === 0;
+        const body = result.nothing || nothingMarked
+            ? 'Nothing unread on Messages, Calls, Voicemail or Spam.'
+            : `Marked as read: ${parts}.${stopped}`;
         new Notification({ title: 'Mark all as read', body }).show();
         console.log(`[markAllRead] ${body}`);
         return result;
